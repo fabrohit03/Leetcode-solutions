@@ -1,14 +1,14 @@
 class Solution {
     public String replaceDigits(String s) {
-        String res ="";
+        StringBuilder res = new StringBuilder();
         for(int i=0; i<s.length(); i++){
             if(i%2 !=0){
                 char ch = (char)(s.charAt(i-1)+(s.charAt(i)-'0'));
-                res += ch;
+                res.append(ch);
             }else{
-                res +=s.charAt(i);
+                res.append(s.charAt(i));
             }
         }
-        return res;
+        return res.toString();
     }
 }
