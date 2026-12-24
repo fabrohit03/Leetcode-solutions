@@ -1,10 +1,9 @@
 class Solution {
     public int minSubArrayLen(int target, int[] nums) {
-        
-        int res = Integer.MAX_VALUE;
         int low = 0;
         int high = 0;
         int sum = 0;
+        int res = Integer.MAX_VALUE;
         while(high<nums.length){
             sum += nums[high];
             while(sum>=target){
@@ -12,6 +11,7 @@ class Solution {
                 res = Math.min(res,len);
                 sum -= nums[low];
                 low++;
+                
             }
             high++;
         }
